@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just For You, Adi ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffafbd,#ffc3a0,#e8baff);
+}
+
+.card {
+  background: white;
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 22px;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 15px 40px #a43b6740;
+  position: relative;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 55px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+
+h1 { color: #fa397c; }
+
+p {
+  color: #666;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+button {
+  border: none;
+  padding: 14px 22px;
+  margin: 8px 5px;
+  border-radius: 30px;
+  background: #ff4785;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.secondary {
+  background: #ffb0c8;
+  color: #8e2450;
+}
+
+#message, #answer {
+  margin-top: 20px;
+  color: #ec3678;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.7;
+  min-height: 55px;
+}
+
+.hidden { display: none; }
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  animation: floatUp 7s linear forwards;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="heart">💗</div>
+
+<h1>Heyyy Adiiii! 🥹</h1>
+
+<p>
+I made a little something for you.
+<br><br>
+Nothing big, just a few things
+I wanted to tell you.
+<br><br>
+So take a little break and smile for me. ❤️
+</p>
+
+<button onclick="openSurprise()">
+Open your surprise 💌
+</button>
+
+<div id="part2" class="hidden">
+
+<h1>A little something about you 💕</h1>
+
+<p>
+I love the way you smile.
+I love talking to you.
+And honestly, even the smallest moments
+with you become special.
+<br><br>
+You make ordinary days feel a little more beautiful. 🥹
+</p>
+
+<button onclick="nextMessage()">One more thing... 😘</button>
+
+<div id="message"></div>
+
+<button class="secondary" onclick="question()">
+Can I ask you something? 🙈
+</button>
+
+</div>
+
+<div id="part3" class="hidden">
+
+<h1>Tell me honestly! 🥺</h1>
+
+<p>
+Do you ever imagine us sitting together,
+talking for hours and forgetting about time? ❤️
+</p>
+
+<button onclick="yesAnswer()">Yesss ❤️</button>
+<button class="secondary" onclick="noAnswer()">Maybe 🙈</button>
+
+<div id="answer"></div>
+
+</div>
+
+<div id="part4" class="hidden">
+
+<div class="heart">❤️</div>
+
+<h1>One last thing...</h1>
+
+<p>
+If I could make one wish,
+it would be to see you smile every day.
+<br><br>
+I don't need perfect moments.
+Even doing nothing with you
+would feel like something special.
+<br><br>
+I wish I could hold your hand,
+look into your eyes and tell you
+how beautiful you are. 🥹
+<br><br>
+And if you're wondering...
+yes, I want a hug too. A very long one. 🤭
+</p>
+
+<h2 style="color:#fa397c">You mean a lot to me. ❤️</h2>
+
+</div>
+</div>
+
+<script>
+
+function openSurprise() {
+ document.getElementById("part2").classList.remove("hidden");
+}
+
+const messages = [
+"Your smile is honestly my favourite view. ❤️",
+"I wish I could see you right now, even for five minutes. 🥺",
+"Sometimes I open our chat just to read your messages again. 🙈",
+"If you were here, I'd probably forget what I was saying because I'd be looking at you. 🤭",
+"I don't know how, but you make me smile without even trying. 💗",
+"Can I hold your hand the next time we meet? 🥹",
+"I wish every good morning started with your smile.",
+"Your voice is something I could listen to all day. ❤️",
+"I want more random walks, long talks and little moments with you.",
+"If I had one extra hour every day, I'd spend it with you. 😘",
+"You're the first person I want to tell about my little happiness.",
+"I hope you know how special you are to me. 💕",
+"One hug from you could fix my entire day. 🫂",
+"I wish I could pause time whenever we're together.",
+"Honestly, I just want more memories with you. ❤️"
+];
+
+let index = 0;
+
+function nextMessage() {
+ document.getElementById("message").innerText =
+ messages[index % messages.length];
+ index++;
+}
+
+function question() {
+ document.getElementById("part3").classList.remove("hidden");
+}
+
+function yesAnswer() {
+ document.getElementById("answer").innerText =
+ "Then let's make that moment happen someday. 🥹❤️";
+ document.getElementById("part4").classList.remove("hidden");
+}
+
+function noAnswer() {
+ document.getElementById("answer").innerText =
+ "Haha, I'll save that imaginary date for another day. 🤭💕";
+}
+
+function createHeart() {
+ const heart = document.createElement("div");
+ heart.className = "floating";
+ heart.innerHTML = ["❤️","💗","💕","💖","🦋"][Math.floor(Math.random()*5)];
+ heart.style.left = Math.random()*100 + "vw";
+ heart.style.fontSize = (18+Math.random()*20) + "px";
+ document.body.appendChild(heart);
+ setTimeout(() => heart.remove(),7000);
+}
+
+setInterval(createHeart,600);
+
+</script>
+</body>
+</html>
